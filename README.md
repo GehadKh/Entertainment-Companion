@@ -285,7 +285,13 @@ Entertainment-Companion/
 
 Developed as a university project for the Microprocessors and Microcontrollers course.
 
-Team member information and individual contributions will be added before final submission.
+| Team Member | Responsibilities |
+|---|---|
+| Laurence | Hardware integration, firmware development, AI configuration, custom feature implementation, and system testing. |
+| Gehad | Circuit diagram design, GPIO documentation, GitHub repository management, README, testing documentation, and project report. |
+| Nikita | Firmware build verification, independent system testing, and software troubleshooting. |
+| Orpy | Gameplay evaluation, sound quality, responsiveness, and user experience assessment. |
+| Mukaddas | Presentation preparation, demonstration video, and live demonstration preparation. |
 
 ## 10. Credits and Licensing
 
