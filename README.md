@@ -132,10 +132,11 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 
 - Visual Studio Code
 - ESP-IDF extension
-- ESP-IDF development environment
-- ESP32-S3 development board
+- ESP-IDF v6.1.1
+- ESP32-S3-N16R8 development board
 - USB data cable
 - Internet connection for XiaoZhi AI services
+- FFmpeg with Opus encoding support for optional media features
 
 ### Installation and Execution
 
@@ -145,35 +146,63 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
    git clone https://github.com/GehadKh/Entertainment-Companion.git
    ```
 
-2. Navigate to the project directory:
+2. Navigate to the firmware directory:
 
    ```bash
-   cd Entertainment-Companion
+   cd Entertainment-Companion/firmware
    ```
 
-3. Open the project in Visual Studio Code:
+3. Restore the project configuration and dependency versions using PowerShell:
+
+   ```powershell
+   Copy-Item sdkconfig.project sdkconfig
+   Copy-Item dependencies.project.lock dependencies.lock
+   ```
+
+4. Open the firmware directory in Visual Studio Code:
 
    ```bash
    code .
    ```
 
-4. Install the ESP-IDF extension and ESP-IDF environment.
+5. Install the ESP-IDF extension and configure ESP-IDF v6.1.1.
 
-5. Connect the ESP32-S3 to the computer through USB.
+6. Connect the ESP32-S3 to the computer through USB.
 
-6. Select ESP32-S3 as the target device.
+7. Verify the project configuration:
 
-7. Select the appropriate serial port.
+   - Target: ESP32-S3
+   - Board: Bread Compact Wi-Fi
+   - Flash size: 16 MB
+   - Display: SSD1306 128x64
+   - Animated eyes: Enabled
+   - PSRAM: Octal, 80 MHz
 
-8. Select UART as the flashing method.
+8. Select the appropriate serial port.
 
-9. Build, flash, and monitor the firmware.
+9. Select UART as the flashing method.
 
-10. Reset the ESP32-S3.
+10. Build, flash, and monitor the firmware using the ESP-IDF extension.
 
-11. Configure Wi-Fi and complete XiaoZhi device activation if required.
+11. Reset the ESP32-S3.
 
-Final firmware configuration and setup instructions will be updated when the modified source code is uploaded.
+12. Configure Wi-Fi and complete XiaoZhi device activation if required.
+
+### Optional Media Assets
+
+Copyrighted music and video files are not included in this repository.
+
+Users must provide their own legally obtained media files if they wish to enable the corresponding media features.
+
+See [Media Setup Instructions](firmware/local_media/README.md) for supported filenames, preparation steps, and requirements.
+
+The mini-games support silent operation without their optional music files.
+
+A full flash is required when updating the media assets.
+
+### Build Verification
+
+The original prototype has been built and tested by the project team. An independent clean build from this repository is pending verification.
 
 ## 7. System Testing and Validation
 
@@ -186,18 +215,39 @@ System testing covers:
 - Mini-game functionality
 - Timer, counter, and stopwatch
 - LED control
-- Network connectivity
+- Music and video playback
+- Network connectivity and recovery
 - System reliability and fault handling
 
-Testing documentation is available in the [Documentation Directory](docs/).
+### Test Results
 
-Final test results will be added after system validation.
+| Metric | Result |
+|---|---|
+| Total test cases | 24 |
+| Passed | 24 |
+| Failed | 0 |
+| Reported success rate | 100% |
+
+These results were reported by the project team during prototype testing.
+
+Detailed test cases are available in [Testing and Validation](docs/Testing.md).
 
 ## 8. Project Structure
 
 ```text
 Entertainment-Companion/
 ├── docs/
+│   └── Testing.md
+├── firmware/
+│   ├── main/
+│   ├── scripts/
+│   ├── partitions/
+│   ├── local_media/
+│   ├── CMakeLists.txt
+│   ├── sdkconfig.project
+│   ├── dependencies.project.lock
+│   ├── LICENSE
+│   └── README.md
 ├── hardware/
 │   ├── Entertainment Companion.drawio
 │   ├── Entertainment_Companion_Wiring.png
@@ -215,7 +265,21 @@ Entertainment-Companion/
 └── README.md
 ```
 
-The project structure will be updated after the firmware source code is uploaded.
+### Main Firmware Modules
+
+| Module | Responsibility |
+|---|---|
+| config.h | Hardware GPIO configuration |
+| compact_wifi_board.cc | Hardware initialization and integration |
+| oled_eyes.cc | Animated facial expressions |
+| oled_games.cc | Game management |
+| mini_battle.cc | Mini Battle game |
+| snake.cc | Snake game |
+| tower_climb.cc | Tower Climb game |
+| time_tools.cc | Timer, counter, and stopwatch |
+| desk_clock.cc | Clock functionality |
+| lamp_controller.h | LED control |
+| audio_service.cc | Audio processing |
 
 ## 9. Project Team
 
@@ -223,20 +287,23 @@ Developed as a university project for the Microprocessors and Microcontrollers c
 
 Team member information and individual contributions will be added before final submission.
 
-## 10. Credits
+## 10. Credits and Licensing
 
-This project is based on the open-source XiaoZhi ESP32 firmware.
+This project extends the open-source XiaoZhi ESP32 firmware with custom entertainment features and hardware integration.
 
 - Original repository: https://github.com/78/xiaozhi-esp32
-- Firmware release: https://github.com/78/xiaozhi-esp32/releases/tag/v2.6.0
+- Base release: v2.6.0
+- Upstream base commit: 8b51b123
+- Development environment: ESP-IDF v6.1.1
+- Original firmware license: MIT
 - Music credit: Toby Fox
 - Animation credit: Bad Apple!!
 
-All third-party assets belong to their respective copyright holders. Applicable licenses and permissions must be verified before final distribution.
+The original firmware license and copyright notices are preserved in [LICENSE](firmware/LICENSE).
+
+Third-party media assets belong to their respective copyright holders. Attribution does not replace the need for applicable licenses or permissions.
 
 ## 11. Project Status
-
-Currently under development.
 
 - [x] Hardware prototype
 - [x] Hardware wiring diagram
@@ -244,9 +311,13 @@ Currently under development.
 - [x] AI voice interaction
 - [x] Animated facial expressions
 - [x] Mini-games
+- [x] Timer, counter, and stopwatch
+- [x] LED control
 - [x] Project photographs
-- [ ] Final firmware source code upload
-- [ ] Final system testing and validation
+- [x] Firmware source code upload
+- [x] Project configuration and dependency documentation
+- [x] Prototype testing (24/24 reported passed)
+- [ ] Independent clean build verification
 - [ ] Final project report
 - [ ] Demonstration video
 - [ ] Final submission
