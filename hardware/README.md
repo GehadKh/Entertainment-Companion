@@ -9,13 +9,16 @@
 | Amplifier | MAX98357A I2S |
 | Display | SSD1306 OLED 0.96 inch |
 | Speaker | 1W, 8 Ohm |
-| Breadboard | Prototyping board |
-| Jumper wires | Hardware connections |
-| Power supply | USB 5V |
+| Push Buttons | 5 tactile push buttons |
+| LED | Blue LED |
+| Resistor | 220 Ohm |
+| Breadboard | Prototyping breadboard |
+| Jumper Wires | Hardware connections |
+| Power Supply | USB 5V |
 
 ## 2. Wiring Diagram
 
-![Entertainment Companion Wiring Diagram](Entertainment_Companion_Wiring.png)
+![Hardware Wiring Diagram](Entertainment_Companion_Wiring.png)
 
 ### Diagram Files
 
@@ -25,7 +28,7 @@
 
 ## 3. GPIO Pin Mapping
 
-### INMP441 Microphone
+### INMP441 Microphone (I2S)
 
 | Microphone Pin | ESP32-S3 Connection |
 |---|---|
@@ -36,9 +39,9 @@
 | GND | GND |
 | L/R | GND |
 
-### MAX98357A Amplifier
+### MAX98357A Amplifier (I2S)
 
-| Amplifier Pin | ESP32-S3 Connection |
+| Amplifier Pin | Connection |
 |---|---|
 | DIN | GPIO 7 |
 | BCLK | GPIO 15 |
@@ -46,9 +49,11 @@
 | VIN | 3.3V |
 | GND | GND |
 | GAIN | GND |
-| SD | Not connected |
+| SD | Not Connected |
+| SPK+ | Speaker Positive |
+| SPK- | Speaker Negative |
 
-### SSD1306 OLED Display
+### SSD1306 OLED Display (I2C)
 
 | Display Pin | ESP32-S3 Connection |
 |---|---|
@@ -57,20 +62,51 @@
 | VCC | 3.3V |
 | GND | GND |
 
-### Speaker
+### Game Control Buttons
 
-| Speaker Pin | Amplifier Connection |
+| Button | GPIO | Other Terminal |
+|---|---|---|
+| UP | GPIO 10 | GND |
+| DOWN | GPIO 11 | GND |
+| LEFT | GPIO 12 | GND |
+| RIGHT | GPIO 13 | GND |
+| ACTION | GPIO 14 | GND |
+
+The five push buttons provide physical controls for the interactive mini-games.
+
+### LED Circuit
+
+| Component | Connection |
 |---|---|
-| Positive (+) | SPK+ |
-| Negative (-) | SPK- |
+| GPIO 18 | 220 Ohm resistor |
+| Resistor | LED Anode (+) |
+| LED Cathode (-) | GND |
 
-## 4. Power and Safety Notes
+Connection sequence:
 
-- The ESP32-S3 is powered through USB.
+GPIO 18 → 220 Ohm Resistor → LED (+) → LED (-) → GND
+
+The resistor limits the current to protect the LED and GPIO pin.
+
+## 4. Communication Protocols
+
+- I2S: Digital audio communication with the microphone and amplifier.
+- I2C: Communication with the OLED display.
+- GPIO: Digital input from buttons and output to the LED.
+- Wi-Fi: Communication with the XiaoZhi AI service.
+
+## 5. Power and Safety Notes
+
+- The ESP32-S3 is powered through USB (5V).
+- The microphone, amplifier, and OLED use the 3.3V supply.
 - All GND connections share a common ground.
-- Speaker outputs must not be connected to GND.
-- The wiring diagram represents logical connections rather than physical pin positions.
+- The speaker is connected directly to the amplifier outputs.
+- Neither speaker output should be connected to GND.
+- The LED must use a current-limiting resistor.
+- Disconnect power before modifying the wiring.
 
-## 5. Hardware Status
+## 6. Hardware Revision
 
-The diagram documents the current audio and display circuit. Final wiring verification and any additional LED or sensor connections will be documented after hardware integration is completed.
+The updated hardware includes five physical control buttons and an LED circuit, supporting interactive games and voice-controlled LED functionality.
+
+All previous audio and display connections remain unchanged.
