@@ -333,7 +333,7 @@ Third-party media assets belong to their respective copyright holders. Attributi
 - [x] Firmware source code upload
 - [x] Project configuration and dependency documentation
 - [x] Prototype testing (24/24 reported passed)
-- [ ] Independent clean build verification
+- [x] Independent clean build verification
 - [x] Final project report
 - [x] Demonstration video (included in the university submission only)
-- [ ] Final submission
+- [x] Final submission
