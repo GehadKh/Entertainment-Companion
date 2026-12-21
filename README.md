@@ -1,4 +1,3 @@
-
 # Entertainment Companion
 
 An AI-powered interactive entertainment companion built using ESP32-S3 and XiaoZhi AI.
@@ -85,19 +84,19 @@ The companion supports Bad Apple animation playback on the OLED display.
 
 ## 3. Hardware Components
 
-| Component | Specification |
-|---|---|
+| Component       | Specification           |
+| --------------- | ----------------------- |
 | Microcontroller | ESP32-S3-N16R8 (44-pin) |
-| Microphone | INMP441 I2S |
-| Amplifier | MAX98357A I2S |
-| Display | SSD1306 OLED 0.96 inch |
-| Speaker | 1W, 8 Ohm |
-| Breadboard | Prototyping board |
-| Jumper Wires | Hardware connections |
-| Push Buttons | 5 tactile push buttons |
-| LED | External blue LED |
-| Resistor | 220 Ω |
-| Power Supply | USB 5V |
+| Microphone      | INMP441 I2S             |
+| Amplifier       | MAX98357A I2S           |
+| Display         | SSD1306 OLED 0.96 inch  |
+| Speaker         | 1W, 8 Ohm               |
+| Breadboard      | Prototyping board       |
+| Jumper Wires    | Hardware connections    |
+| Push Buttons    | 5 tactile push buttons  |
+| LED             | External blue LED       |
+| Resistor        | 220 Ω                   |
+| Power Supply    | USB 5V                  |
 
 ## 4. Hardware Wiring Diagram
 
@@ -166,7 +165,6 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 6. Connect the ESP32-S3 to the computer through USB.
 
 7. Verify the project configuration:
-
    - Target: ESP32-S3
    - Board: Bread Compact Wi-Fi
    - Flash size: 16 MB
@@ -188,11 +186,11 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 
 This ZIP includes the four original media inputs in `firmware/local_media/`.
 
-| File | Used for |
-| --- | --- |
-| `clip.mp4` | Bad Apple!! video and audio |
-| `sword.mp3` | Snake and standalone SWORD playback |
-| `ever_higher.mp3` | Tower Climb and standalone Ever Higher playback |
+| File              | Used for                                                   |
+| ----------------- | ---------------------------------------------------------- |
+| `clip.mp4`        | Bad Apple!! video and audio                                |
+| `sword.mp3`       | Snake and standalone SWORD playback                        |
+| `ever_higher.mp3` | Tower Climb and standalone Ever Higher playback            |
 | `from_now_on.mp3` | Mini Battle and standalone From Now On (Battle 2) playback |
 
 This is a source package. The build converts the four files with FFmpeg and libopus. Use a full project flash to write both the application and the media assets. See [Media Setup Instructions](firmware/local_media/README.md).
@@ -201,7 +199,7 @@ The Git ignore rules still exclude these media files. Keep the media and any bui
 
 ### Build Verification
 
-The original prototype has been built and tested by the project team. An independent clean build from this repository is pending verification.
+The original prototype has been built and tested by the project team. An independent clean build from this repository has been successfully verified.
 
 ## 7. System Testing and Validation
 
@@ -220,12 +218,12 @@ System testing covers:
 
 ### Test Results
 
-| Metric | Result |
-|---|---|
-| Total test cases | 24 |
-| Passed | 24 |
-| Failed | 0 |
-| Reported success rate | 100% |
+| Metric                | Result |
+| --------------------- | ------ |
+| Total test cases      | 24     |
+| Passed                | 24     |
+| Failed                | 0      |
+| Reported success rate | 100%   |
 
 These results were reported by the project team during prototype testing.
 
@@ -277,31 +275,31 @@ The structure above represents the public GitHub repository. The university subm
 
 ### Main Firmware Modules
 
-| Module | Responsibility |
-|---|---|
-| config.h | Hardware GPIO configuration |
+| Module                | Responsibility                          |
+| --------------------- | --------------------------------------- |
+| config.h              | Hardware GPIO configuration             |
 | compact_wifi_board.cc | Hardware initialization and integration |
-| oled_eyes.cc | Animated facial expressions |
-| oled_games.cc | Game management |
-| mini_battle.cc | Mini Battle game |
-| snake.cc | Snake game |
-| tower_climb.cc | Tower Climb game |
-| time_tools.cc | Timer, counter, and stopwatch |
-| desk_clock.cc | Clock functionality |
-| lamp_controller.h | LED control |
-| audio_service.cc | Audio processing |
+| oled_eyes.cc          | Animated facial expressions             |
+| oled_games.cc         | Game management                         |
+| mini_battle.cc        | Mini Battle game                        |
+| snake.cc              | Snake game                              |
+| tower_climb.cc        | Tower Climb game                        |
+| time_tools.cc         | Timer, counter, and stopwatch           |
+| desk_clock.cc         | Clock functionality                     |
+| lamp_controller.h     | LED control                             |
+| audio_service.cc      | Audio processing                        |
 
 ## 9. Project Team
 
 Developed as a university project for the Microprocessors and Microcontrollers course.
 
-| Team Member | Contributions and assigned responsibilities |
-|---|---|
-| Lu Win (Laurence) | Hardware integration, firmware development, AI configuration, custom feature implementation, and system testing. |
-| Gehad | Circuit diagram design, GPIO documentation, GitHub repository management, README, testing documentation, and project report. |
-| Nikita | Firmware build verification, independent system testing, and software troubleshooting. |
-| Orpy | Gameplay evaluation, sound quality, responsiveness, and user experience assessment. |
-| Muqaddas | Presentation preparation, demonstration video, and live demonstration preparation. |
+| Team Member       | Contributions and assigned responsibilities                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Lu Win (Laurence) | Hardware integration, firmware development, AI configuration, custom feature implementation, and system testing.             |
+| Gehad             | Circuit diagram design, GPIO documentation, GitHub repository management, README, testing documentation, and project report. |
+| Nikita            | Firmware build verification, independent system testing, and software troubleshooting.                                       |
+| Orpy              | Gameplay evaluation, sound quality, responsiveness, and user experience assessment.                                          |
+| Muqaddas          | Presentation preparation, demonstration video, and live demonstration preparation.                                           |
 
 ## 10. Credits and Licensing
 
