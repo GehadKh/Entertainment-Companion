@@ -1,4 +1,3 @@
-
 # Entertainment Companion
 
 An AI-powered interactive entertainment companion built using ESP32-S3 and XiaoZhi AI.
@@ -80,7 +79,8 @@ The companion supports Bad Apple animation playback on the OLED display.
 
 - Five physical buttons: Up, Down, Left, Right, and Action.
 - Press the BOOT button twice to switch between animated face styles.
-- Press BOOT or say "Hey Ivy" to exit games or video playback.
+- Press BOOT to exit games or interrupt video playback.
+- Use the wake word "Hey Ivy" to return to voice interaction.
 - Use voice commands to interact with the AI assistant and control supported functions.
 
 ## 3. Hardware Components
@@ -120,11 +120,12 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 ## 5. Software and Development Tools
 
 - Visual Studio Code
-- ESP-IDF v6.1.1 (pending final verification)
+- ESP-IDF v6.1.1 (pending independent verification)
 - XiaoZhi firmware v2.6.0
 - XiaoZhi AI API
 - Draw.io
 - Git and GitHub
+- FFmpeg with Opus encoding support
 
 ## 6. How to Build and Run
 
@@ -190,7 +191,7 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 
 ### Optional Media Assets
 
-Copyrighted music and video files are not included in this repository.
+Copyrighted music and video files are not included in the public GitHub repository.
 
 Users must provide their own legally obtained media files if they wish to enable the corresponding media features.
 
@@ -202,7 +203,9 @@ A full flash is required when updating the media assets.
 
 ### Build Verification
 
-The original prototype has been built and tested by the project team. An independent clean build from this repository is pending verification.
+The original prototype has been built and tested by the project team.
+
+An independent clean build from this repository is pending verification.
 
 ## 7. System Testing and Validation
 
@@ -232,11 +235,24 @@ These results were reported by the project team during prototype testing.
 
 Detailed test cases are available in [Testing and Validation](docs/Testing.md).
 
+### Project Report
+
+The complete project report includes the system overview, hardware design, software implementation, testing results, and team responsibilities.
+
+[View Project Report (PDF)](docs/Entertainment_Companion_Report.pdf)
+
+### Demonstration Video
+
+The project demonstration video has been completed and is provided exclusively in the university submission package.
+
+The demonstration video is not published in the public GitHub repository.
+
 ## 8. Project Structure
 
 ```text
 Entertainment-Companion/
 ├── docs/
+│   ├── Entertainment_Companion_Report.pdf
 │   └── Testing.md
 ├── firmware/
 │   ├── main/
@@ -264,6 +280,8 @@ Entertainment-Companion/
 │   └── README.md
 └── README.md
 ```
+
+The structure above represents the public GitHub repository. The university submission package additionally contains the project demonstration video.
 
 ### Main Firmware Modules
 
@@ -327,3 +345,5 @@ Third-party media assets belong to their respective copyright holders. Attributi
 - [x] Demonstration video (included in the university submission only)
 - [x] Independent clean build verification
 - [x] Final submission
+
+The prototype, firmware development, project documentation, final report, and demonstration video have been completed.
