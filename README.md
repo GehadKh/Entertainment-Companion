@@ -1,3 +1,4 @@
+
 # Entertainment Companion
 
 An AI-powered interactive entertainment companion built using ESP32-S3 and XiaoZhi AI.
@@ -79,8 +80,7 @@ The companion supports Bad Apple animation playback on the OLED display.
 
 - Five physical buttons: Up, Down, Left, Right, and Action.
 - Press the BOOT button twice to switch between animated face styles.
-- Press BOOT to exit games or interrupt video playback.
-- Use the wake word "Hey Ivy" to return to voice interaction.
+- Press BOOT or say "Hey Ivy" to exit games or video playback.
 - Use voice commands to interact with the AI assistant and control supported functions.
 
 ## 3. Hardware Components
@@ -120,12 +120,11 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 ## 5. Software and Development Tools
 
 - Visual Studio Code
-- ESP-IDF v6.1.1 (pending independent verification)
+- ESP-IDF v6.1.1 (pending final verification)
 - XiaoZhi firmware v2.6.0
 - XiaoZhi AI API
 - Draw.io
 - Git and GitHub
-- FFmpeg with Opus encoding support
 
 ## 6. How to Build and Run
 
@@ -141,11 +140,7 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 
 ### Installation and Execution
 
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/GehadKh/Entertainment-Companion.git
-   ```
+1. Extract this ZIP to a new folder and open a terminal in that folder. Use the included files for this build. A fresh GitHub clone omits the local music and video.
 
 2. Navigate to the firmware directory:
 
@@ -189,23 +184,24 @@ For detailed hardware documentation and GPIO pin mapping, see the [Hardware Docu
 
 12. Configure Wi-Fi and complete XiaoZhi device activation if required.
 
-### Optional Media Assets
+### Media included in this local copy
 
-Copyrighted music and video files are not included in the public GitHub repository.
+This ZIP includes the four original media inputs in `firmware/local_media/`.
 
-Users must provide their own legally obtained media files if they wish to enable the corresponding media features.
+| File | Used for |
+| --- | --- |
+| `clip.mp4` | Bad Apple!! video and audio |
+| `sword.mp3` | Snake and standalone SWORD playback |
+| `ever_higher.mp3` | Tower Climb and standalone Ever Higher playback |
+| `from_now_on.mp3` | Mini Battle and standalone From Now On (Battle 2) playback |
 
-See [Media Setup Instructions](firmware/local_media/README.md) for supported filenames, preparation steps, and requirements.
+This is a source package. The build converts the four files with FFmpeg and libopus. Use a full project flash to write both the application and the media assets. See [Media Setup Instructions](firmware/local_media/README.md).
 
-The mini-games support silent operation without their optional music files.
-
-A full flash is required when updating the media assets.
+The Git ignore rules still exclude these media files. Keep the media and any builds containing it out of public uploads unless you have permission to redistribute them.
 
 ### Build Verification
 
-The original prototype has been built and tested by the project team.
-
-An independent clean build from this repository is pending verification.
+The original prototype has been built and tested by the project team. An independent clean build from this repository is pending verification.
 
 ## 7. System Testing and Validation
 
@@ -237,15 +233,11 @@ Detailed test cases are available in [Testing and Validation](docs/Testing.md).
 
 ### Project Report
 
-The complete project report includes the system overview, hardware design, software implementation, testing results, and team responsibilities.
-
-[View Project Report (PDF)](docs/Entertainment_Companion_Report.pdf)
+[View the project report (PDF)](docs/Entertainment_Companion_Report.pdf).
 
 ### Demonstration Video
 
-The project demonstration video has been completed and is provided exclusively in the university submission package.
-
-The demonstration video is not published in the public GitHub repository.
+The project demonstration video has been completed and is provided exclusively in the university submission package. It is not published on the public GitHub repository.
 
 ## 8. Project Structure
 
@@ -281,7 +273,7 @@ Entertainment-Companion/
 └── README.md
 ```
 
-The structure above represents the public GitHub repository. The university submission package additionally contains the project demonstration video.
+The structure above represents the public GitHub repository. The university submission package additionally includes the demonstration video. Local media assets are stored in `firmware/local_media/` when supplied.
 
 ### Main Firmware Modules
 
@@ -303,13 +295,13 @@ The structure above represents the public GitHub repository. The university subm
 
 Developed as a university project for the Microprocessors and Microcontrollers course.
 
-| Team Member | Responsibilities |
+| Team Member | Contributions and assigned responsibilities |
 |---|---|
-| Laurence | Hardware integration, firmware development, AI configuration, custom feature implementation, and system testing. |
+| Lu Win (Laurence) | Hardware integration, firmware development, AI configuration, custom feature implementation, and system testing. |
 | Gehad | Circuit diagram design, GPIO documentation, GitHub repository management, README, testing documentation, and project report. |
 | Nikita | Firmware build verification, independent system testing, and software troubleshooting. |
 | Orpy | Gameplay evaluation, sound quality, responsiveness, and user experience assessment. |
-| Mukaddas | Presentation preparation, demonstration video, and live demonstration preparation. |
+| Muqaddas | Presentation preparation, demonstration video, and live demonstration preparation. |
 
 ## 10. Credits and Licensing
 
@@ -341,9 +333,7 @@ Third-party media assets belong to their respective copyright holders. Attributi
 - [x] Firmware source code upload
 - [x] Project configuration and dependency documentation
 - [x] Prototype testing (24/24 reported passed)
+- [ ] Independent clean build verification
 - [x] Final project report
 - [x] Demonstration video (included in the university submission only)
-- [x] Independent clean build verification
-- [x] Final submission
-
-The prototype, firmware development, project documentation, final report, and demonstration video have been completed.
+- [ ] Final submission
